@@ -1,3 +1,4 @@
+
 name: Salesforce CI
 
 on:
@@ -30,7 +31,9 @@ jobs:
           rm auth.txt
 
       - name: Run Apex Test
+        working-directory: .vscode/HelloWorldLightningWebComponent
         run: sf apex run test --class-names BCAStudentServiceTest --result-format human --wait 10 --target-org BCAOrg
 
       - name: Deploy to Salesforce
+        working-directory: .vscode/HelloWorldLightningWebComponent
         run: sf project deploy start --source-dir force-app --target-org BCAOrg --wait 10
